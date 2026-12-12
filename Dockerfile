@@ -55,3 +55,4 @@ RUN chown appuser:appuser /code
 USER appuser
 EXPOSE 8001
 CMD ["uv", "run", "granian", "--interface", "asgi", "config.asgi:application"]
+CMD ["sh", "-c", "/code/.venv/bin/python manage.py migrate --noinput && /code/.venv/bin/granian --interface asgi --host 0.0.0.0 --port 8000 config.asgi:application"]
